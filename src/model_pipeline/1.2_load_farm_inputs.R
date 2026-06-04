@@ -243,3 +243,27 @@ Breed_Allocation_df <- read_and_convert_csv(
   input_cols_type_list$Breed_Allocation,
   "Breed_Allocation"
 )
+
+# Validate input columns
+if("val_FarmYear_column_rules" %in% param_validations) {val_FarmYear_column_rules()}
+
+if("val_StockRec_column_rules" %in% param_validations) {
+  val_StockRec_OpeningBalance_column_rules()
+  val_StockRec_BirthsDeaths_column_rules()
+  val_StockRec_Movements_column_rules()
+}
+
+if("val_Fertiliser_column_rules" %in% param_validations) {val_Fertiliser_column_rules()}
+
+if("val_Dairy_Production_column_rules" %in% param_validations) {val_Dairy_Production_column_rules()}
+
+if("val_Effluent_column_rules" %in% param_validations) {
+  val_Effluent_Structure_Use_column_rules()
+  val_Effluent_EcoPond_Treatments_column_rules
+}
+
+if("val_SuppFeed_DryMatter_column_rules" %in% param_validations) {val_SuppFeed_DryMatter_column_rules()}
+
+if("val_BreedingValues_column_rules" %in% param_validations) {val_BreedingValues_column_rules()}
+
+if("val_Breed_Allocation_column_rules" %in% param_validations) {val_Breed_Allocation_column_rules()}
