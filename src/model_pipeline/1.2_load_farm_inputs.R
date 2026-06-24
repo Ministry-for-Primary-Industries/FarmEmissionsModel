@@ -43,7 +43,7 @@ typeset_input_cols <- function(col_old, to_type, col_name, df_name) {
                      df_name,
                      "', column '",
                      col_name,
-                     "values coerced to integer by rounding."))
+                     "'. Values coerced to integer by rounding."))
     }
     else {
       col_new <- as.integer(col_new)
