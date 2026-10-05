@@ -1708,7 +1708,7 @@ eq_fem8_N2O_SynthFert_Direct_t <- function(
     N_Urea_Uncoated_t, # farm data input
     N_NonUrea_SyntheticFert_t, # farm data input. Note other being "non-urea N containing synthetic fert"
     EF_1_Urea=0.0059, # set by AIM
-    EF_1_OtherSynthFert=0.01 # set by AIM
+    EF_1_OtherSynthFert=0.0059 # set by AIM
     ) {
     
     # ref FEM equations 8.1 - 8.2
