@@ -686,7 +686,7 @@ val_EcoPond_Treatments_2years_to_periodend <- function() {
 
 val_Effluent_Structure_hrsday_max24 <- function() {
   structure_hrsday_over24 <- Effluent_Structure_Use_df %>% 
-    filter(Structures_hrs_day >= 24) %>% 
+    filter(Structures_hrs_day > 24.001) %>% 
     group_by(Entity__PeriodEnd) %>% 
     summarise(Month = paste(Month, collapse = ", "),
               .groups = "drop") %>% 
