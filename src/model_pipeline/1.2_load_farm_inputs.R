@@ -141,13 +141,20 @@ input_cols_type_list <- list(
 )
 
 # helper function to read CSV and apply typeset_input_cols()
-read_and_convert_csv <- function(file_name, df_specs, df_name) {
+read_aschar_csv <- function(file_name) {
   
   # read the CSV with all columns as character to preserve raw data
   df <- read_csv(
     file = file.path(param_input_path, file_name),
     col_types = cols(.default = "c")  # Read all columns as character
   )
+  
+  return(df)
+}
+
+convert_csv <- function(df, column_rule_name, column_rule, df_specs, df_name) {
+  # check column values meet data spec
+  if(column_rule_name %in% param_validations) {column_rule()}
   
   # convert each specified column using typeset_input_cols
   df_converted <- as_tibble(df) %>%
@@ -179,91 +186,100 @@ if (length(missing_files) > 0) {
 }
 
 # read and convert each CSV file using column specs
-FarmYear_df <- read_and_convert_csv(
-  "FarmYear.csv", 
+FarmYear_df <- read_aschar_csv("FarmYear.csv")
+FarmYear_df <- convert_csv(
+  FarmYear_df,
+  "val_FarmYear_column_rules",
+  val_FarmYear_column_rules, 
   input_cols_type_list$FarmYear, 
   "FarmYear"
 )
 
-StockRec_BirthsDeaths_df <- read_and_convert_csv(
-  "StockRec_BirthsDeaths.csv",
+StockRec_BirthsDeaths_df <- read_aschar_csv("StockRec_BirthsDeaths.csv")
+StockRec_BirthsDeaths_df <- convert_csv(
+  StockRec_BirthsDeaths_df,
+  "val_StockRec_column_rules",
+  val_StockRec_BirthsDeaths_column_rules,
   input_cols_type_list$StockRec_BirthsDeaths,
   "StockRec_BirthsDeaths"
 )
 
-StockRec_Movements_df <- read_and_convert_csv(
-  "StockRec_Movements.csv",
+StockRec_Movements_df <- read_aschar_csv("StockRec_Movements.csv")
+StockRec_Movements_df <- convert_csv(
+  StockRec_Movements_df,
+  "val_StockRec_column_rules",
+  val_StockRec_Movements_column_rules,
   input_cols_type_list$StockRec_Movements,
   "StockRec_Movements"
 )
 
-StockRec_OpeningBalance_df <- read_and_convert_csv(
-  "StockRec_OpeningBalance.csv",
+StockRec_OpeningBalance_df <- read_aschar_csv("StockRec_OpeningBalance.csv")
+StockRec_OpeningBalance_df <- convert_csv(
+  StockRec_OpeningBalance_df,
+  "val_StockRec_column_rules",
+  val_StockRec_OpeningBalance_column_rules,
   input_cols_type_list$StockRec_OpeningBalance,
   "StockRec_OpeningBalance"
 )
 
-SuppFeed_DryMatter_df <- read_and_convert_csv(
-  "SuppFeed_DryMatter.csv",
+SuppFeed_DryMatter_df <- read_aschar_csv("SuppFeed_DryMatter.csv")
+SuppFeed_DryMatter_df <- convert_csv(
+  SuppFeed_DryMatter_df,
+  "val_SuppFeed_DryMatter_column_rules",
+  val_SuppFeed_DryMatter_column_rules,
   input_cols_type_list$SuppFeed_DryMatter,
   "SuppFeed_DryMatter"
 )
 
-Dairy_Production_df <- read_and_convert_csv(
-  "Dairy_Production.csv",
+Dairy_Production_df <- read_aschar_csv("Dairy_Production.csv")
+Dairy_Production_df <- convert_csv(
+  Dairy_Production_df,
+  "val_Dairy_Production_column_rules",
+  val_Dairy_Production_column_rules,
   input_cols_type_list$Dairy_Production,
   "Dairy_Production"
 )
 
-Effluent_Structure_Use_df <- read_and_convert_csv(
-  "Effluent_Structure_Use.csv",
+Effluent_Structure_Use_df <- read_aschar_csv("Effluent_Structure_Use.csv")
+Effluent_Structure_Use_df <- convert_csv(
+  Effluent_Structure_Use_df,
+  "val_Effluent_column_rules",
+  val_Effluent_Structure_Use_column_rules,
   input_cols_type_list$Effluent_Structure_Use,
   "Effluent_Structure_Use"
 )
 
-Effluent_EcoPond_Treatments_df <- read_and_convert_csv(
-  "Effluent_EcoPond_Treatments.csv", 
+Effluent_EcoPond_Treatments_df <- read_aschar_csv("Effluent_EcoPond_Treatments.csv")
+Effluent_EcoPond_Treatments_df <- convert_csv(
+  Effluent_EcoPond_Treatments_df,
+  "val_Effluent_column_rules", 
+  val_Effluent_EcoPond_Treatments_column_rules,
   input_cols_type_list$Effluent_EcoPond_Treatments, 
   "Effluent_EcoPond_Treatments")
 
-Fertiliser_df <- read_and_convert_csv(
-  "Fertiliser.csv",
+Fertiliser_df <- read_aschar_csv("Fertiliser.csv")
+Fertiliser_df <- convert_csv(
+  Fertiliser_df,
+  "val_Fertiliser_column_rules",
+  val_Fertiliser_column_rules,
   input_cols_type_list$Fertiliser,
   "Fertiliser"
 )
 
-BreedingValues_df <- read_and_convert_csv(
-  "BreedingValues.csv",
+BreedingValues_df <- read_aschar_csv("BreedingValues.csv")
+BreedingValues_df <- convert_csv(
+  BreedingValues_df,
+  "val_BreedingValues_column_rules",
+  val_BreedingValues_column_rules,
   input_cols_type_list$BreedingValues,
   "BreedingValues"
 )
 
-Breed_Allocation_df <- read_and_convert_csv(
-  "Breed_Allocation.csv",
+Breed_Allocation_df <- read_aschar_csv("Breed_Allocation.csv")
+Breed_Allocation_df <- convert_csv(
+  Breed_Allocation_df,
+  "val_Breed_Allocation_column_rules",
+  val_Breed_Allocation_column_rules,
   input_cols_type_list$Breed_Allocation,
   "Breed_Allocation"
 )
-
-# Validate input columns
-if("val_FarmYear_column_rules" %in% param_validations) {val_FarmYear_column_rules()}
-
-if("val_StockRec_column_rules" %in% param_validations) {
-  val_StockRec_OpeningBalance_column_rules()
-  val_StockRec_BirthsDeaths_column_rules()
-  val_StockRec_Movements_column_rules()
-}
-
-if("val_Fertiliser_column_rules" %in% param_validations) {val_Fertiliser_column_rules()}
-
-if("val_Dairy_Production_column_rules" %in% param_validations) {val_Dairy_Production_column_rules()}
-
-if("val_Effluent_column_rules" %in% param_validations) {
-  val_Effluent_Structure_Use_column_rules()
-  val_Effluent_EcoPond_Treatments_column_rules
-}
-
-if("val_SuppFeed_DryMatter_column_rules" %in% param_validations) {val_SuppFeed_DryMatter_column_rules()}
-
-if("val_BreedingValues_column_rules" %in% param_validations) {val_BreedingValues_column_rules()}
-
-if("val_Breed_Allocation_column_rules" %in% param_validations) {val_Breed_Allocation_column_rules()}

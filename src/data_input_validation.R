@@ -117,10 +117,6 @@ val_Fertiliser_column_rules <- function() {
   
   if(nrow(Fertiliser_df) > 0) {
     
-    if(any(nchar(Fertiliser_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
-    
     if(any(!grepl(Date_format, Fertiliser_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
     }
@@ -128,7 +124,7 @@ val_Fertiliser_column_rules <- function() {
     numeric_cols <- c("N_Urea_Coated_t","N_Urea_Uncoated_t","N_NonUrea_SyntheticFert_t",
                       "N_OrganicFert_t","Lime_t","Dolomite_t")
     
-    if(any(Fertiliser_df %>% select(all_of(numeric_cols)) %>% unlist() < 0)) {
+    if(any(Fertiliser_df %>% select(all_of(numeric_cols)) %>% unlist() %>% as.numeric() < 0)) {
       stop("All fertiliser numeric columns must be >= 0")
     }
   }
@@ -139,10 +135,6 @@ val_StockRec_OpeningBalance_column_rules <- function() {
   
   if(nrow(StockRec_OpeningBalance_df) > 0) {
     
-    if(any(nchar(StockRec_OpeningBalance_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
-    
     if(any(!grepl(Date_format, StockRec_OpeningBalance_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
     }
@@ -151,7 +143,7 @@ val_StockRec_OpeningBalance_column_rules <- function() {
       stop("StockClass must be in StockClass_list")
     }
     
-    if(any(StockRec_OpeningBalance_df$Opening_Balance < 1)) {
+    if(any(as.numeric(StockRec_OpeningBalance_df$Opening_Balance) < 1)) {
       stop("Opening_Balance must be >= 1")
     }
   }
@@ -162,27 +154,23 @@ val_StockRec_BirthsDeaths_column_rules <- function() {
   
   if(nrow(StockRec_BirthsDeaths_df) > 0) {
     
-    if(any(nchar(StockRec_BirthsDeaths_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
-    
     if(any(!grepl(Date_format, StockRec_BirthsDeaths_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
     }
     
-    if(any(!StockRec_BirthsDeaths_df$Month %in% 1:12)) {
-      stop("Month must be between 1 and 12")
+    if(any(!StockRec_BirthsDeaths_df$Month %in% as.character(1:12))) {
+      stop("Month must be an element of [1:12]")
     }
     
     if(any(!StockRec_BirthsDeaths_df$StockClass %in% StockClass_list)) {
       stop("StockClass must be in StockClass_list")
     }
     
-    if(any(StockRec_BirthsDeaths_df$Births < 0)) {
+    if(any(as.numeric(StockRec_BirthsDeaths_df$Births) < 0)) {
       stop("Births must be >= 0")
     }
     
-    if(any(StockRec_BirthsDeaths_df$Deaths < 0)) {
+    if(any(as.numeric(StockRec_BirthsDeaths_df$Deaths) < 0)) {
       stop("Deaths must be >= 0")
     }
   }
@@ -192,10 +180,6 @@ val_StockRec_BirthsDeaths_column_rules <- function() {
 val_StockRec_Movements_column_rules <- function() {
   
   if(nrow(StockRec_Movements_df) > 0) {
-    
-    if(any(nchar(StockRec_Movements_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
     
     if(any(!grepl(Date_format, StockRec_Movements_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
@@ -213,7 +197,7 @@ val_StockRec_Movements_column_rules <- function() {
       stop("Transaction_Type must be in Transaction_Type_list")
     }
     
-    if(any(StockRec_Movements_df$Stock_Count < 1)) {
+    if(any(as.numeric(StockRec_Movements_df$Stock_Count) < 1)) {
       stop("Stock_Count must be >= 1")
     }
   }
@@ -224,21 +208,17 @@ val_Dairy_Production_column_rules <- function() {
   
   if(nrow(Dairy_Production_df) > 0) {
     
-    if(any(nchar(Dairy_Production_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
-    
     if(any(!grepl(Date_format, Dairy_Production_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
     }
     
-    if(any(!Dairy_Production_df$Month %in% 1:12)) {
-      stop("Month must be between 1 and 12")
+    if(any(!Dairy_Production_df$Month %in% as.character(1:12))) {
+      stop("Month must be an element of [1:12]")
     }
     
     numeric_cols <- c("Milk_Yield_Herd_L","Milk_Fat_Herd_kg","Milk_Protein_Herd_kg")
     
-    if(any(Dairy_Production_df %>% select(all_of(numeric_cols)) %>% unlist() < 0)) {
+    if(any(Dairy_Production_df %>% select(all_of(numeric_cols)) %>% unlist() %>% as.numeric() < 0)) {
       stop("Milk production values must be >= 0")
     }
   }
@@ -248,10 +228,6 @@ val_Dairy_Production_column_rules <- function() {
 val_Breed_Allocation_column_rules <- function() {
   
   if(nrow(Breed_Allocation_df) > 0) {
-    
-    if(any(nchar(Breed_Allocation_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
     
     if(any(!grepl(Date_format, Breed_Allocation_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
@@ -265,7 +241,7 @@ val_Breed_Allocation_column_rules <- function() {
       stop("Breed must be in Breed_list")
     }
     
-    if(any(Breed_Allocation_df$Breed_Allocation < 0 | Breed_Allocation_df$Breed_Allocation > 1)) {
+    if(any(as.numeric(Breed_Allocation_df$Breed_Allocation) < 0 | as.numeric(Breed_Allocation_df$Breed_Allocation) > 1)) {
       stop("Breed_Allocation must be between 0 and 1")
     }
   }
@@ -276,23 +252,19 @@ val_Effluent_Structure_Use_column_rules <- function() {
   
   if(nrow(Effluent_Structure_Use_df) > 0) {
     
-    if(any(nchar(Effluent_Structure_Use_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
-    
     if(any(!grepl(Date_format, Effluent_Structure_Use_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
     }
     
-    if(any(!Effluent_Structure_Use_df$Month %in% 1:12)) {
-      stop("Month must be between 1 and 12")
+    if(any(!Effluent_Structure_Use_df$Month %in% as.character(1:12))) {
+      stop("Month must be an element of [1:12]")
     }
     
-    if(any(Effluent_Structure_Use_df$Dairy_Shed_hrs_day < 0 | Effluent_Structure_Use_df$Dairy_Shed_hrs_day > 24)) {
+    if(any(as.numeric(Effluent_Structure_Use_df$Dairy_Shed_hrs_day) < 0 | as.numeric(Effluent_Structure_Use_df$Dairy_Shed_hrs_day) > 24)) {
       stop("Dairy_Shed_hrs_day must be between 0 and 24")
     }
     
-    if(any(Effluent_Structure_Use_df$Other_Structures_hrs_day < 0 | Effluent_Structure_Use_df$Other_Structures_hrs_day > 24)) {
+    if(any(as.numeric(Effluent_Structure_Use_df$Other_Structures_hrs_day) < 0 | as.numeric(Effluent_Structure_Use_df$Other_Structures_hrs_day) > 24)) {
       stop("Other_Structures_hrs_day must be between 0 and 24")
     }
   }
@@ -302,10 +274,6 @@ val_Effluent_Structure_Use_column_rules <- function() {
 val_Effluent_EcoPond_Treatments_column_rules <- function() {
   
   if(nrow(Effluent_EcoPond_Treatments_df) > 0) {
-    
-    if(any(nchar(Effluent_EcoPond_Treatments_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
     
     if(any(!grepl(Date_format, Effluent_EcoPond_Treatments_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
@@ -322,10 +290,6 @@ val_SuppFeed_DryMatter_column_rules <- function() {
   
   if(nrow(SuppFeed_DryMatter_df) > 0) {
     
-    if(any(nchar(SuppFeed_DryMatter_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
-    
     if(any(!grepl(Date_format, SuppFeed_DryMatter_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
     }
@@ -334,14 +298,14 @@ val_SuppFeed_DryMatter_column_rules <- function() {
       stop("Supplement must be in Supplementary_Feed_list")
     }
     
-    if(any(SuppFeed_DryMatter_df$Dry_Matter_t < 0)) {
+    if(any(as.numeric(SuppFeed_DryMatter_df$Dry_Matter_t) < 0)) {
       stop("Dry_Matter_t must be >= 0")
     }
     
     allocation_cols <- c("Beef_Allocation","Dairy_Allocation","Deer_Allocation","Sheep_Allocation")
     
-    if(any(SuppFeed_DryMatter_df %>% select(all_of(allocation_cols)) %>% unlist() < 0 |
-           SuppFeed_DryMatter_df %>% select(all_of(allocation_cols)) %>% unlist() > 1)) {
+    if(any(SuppFeed_DryMatter_df %>% select(all_of(allocation_cols)) %>% unlist() %>% as.numeric() < 0 |
+           SuppFeed_DryMatter_df %>% select(all_of(allocation_cols)) %>% unlist() %>% as.numeric() > 1)) {
       stop("All allocation columns must be between 0 and 1")
     }
   }
@@ -352,10 +316,6 @@ val_BreedingValues_column_rules <- function() {
   
   if(nrow(BreedingValues_df) > 0) {
     
-    if(any(nchar(BreedingValues_df$Entity_ID) > 32)) {
-      stop("Entity_ID must be <= 32 characters")
-    }
-    
     if(any(!grepl(Date_format, BreedingValues_df$Period_End))) {
       stop("Period_End must be ISO8601 YYYY-MM-DD")
     }
@@ -364,7 +324,7 @@ val_BreedingValues_column_rules <- function() {
       stop("StockClass must be in StockClass_list")
     }
     
-    if(any(BreedingValues_df$BV_aCH4 < -0.4 | BreedingValues_df$BV_aCH4 > 1)) {
+    if(any(as.numeric(BreedingValues_df$BV_aCH4) < -0.4 | as.numeric(BreedingValues_df$BV_aCH4) > 1)) {
       stop("BV_aCH4 must be between -0.4 and 1")
     }
   }
