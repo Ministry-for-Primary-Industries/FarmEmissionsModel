@@ -1,5 +1,5 @@
 Column_Title,Data_Type,Column_Rules,Definition
-Entity_ID,str,Any str up to 32 chars,"User supplied unique identifier to represent a specific entity from within a system, database, or application."
+Entity_ID,str,Any str from 1 up to 32 chars,"User supplied unique identifier to represent a specific entity from within a system, database, or application."
 Period_Start,date str,ISO8601 YYYY-MM-DD format,Beginning of an assessment period. Usually relates to the beginning of an entity’s tax year but could be aligned to another annual reporting framework.
 Period_End,date str,ISO8601 YYYY-MM-DD format,Conclusion of an assessment period. Usually relates to the end of an entity’s tax year but could be aligned to another annual reporting framework.
 Territory,str,Element of Territory_list,Primary geographic area (defined by Territorial Authorities) the farm sits within. Values defined by: Territory_list

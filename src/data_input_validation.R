@@ -86,7 +86,7 @@ val_FarmYear_column_rules <- function() {
   
   if(nrow(FarmYear_df) > 0) {
     
-    if(any(nchar(FarmYear_df$Entity_ID) > 32)) {
+    if(any(nchar(FarmYear_df$Entity_ID) > 32) | any(nchar(FarmYear_df$Entity_ID) >= 1)) {
       stop("Entity_ID must be <= 32 characters")
     }
     

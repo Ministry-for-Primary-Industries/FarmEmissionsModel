@@ -89,7 +89,7 @@ Numerical precision in R:
 | Example | 10002 | 2022-06-01 | 2023-05-31 | Southland District | Dairy | FALSE |
 | Example | 10003-A | 2022-07-01 | 2023-06-30 | Selwyn District | Cropping | FALSE |
 | Data_Type | str | date str | date str | str | str | logical |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | ISO8601 YYYY-MM-DD format | Element of Territory_list | Element of Primary_Farm_Class_list | TRUE or FALSE |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | ISO8601 YYYY-MM-DD format | Element of Territory_list | Element of Primary_Farm_Class_list | TRUE or FALSE |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -108,7 +108,7 @@ Numerical precision in R:
 | Example | 10002 | 2023-05-31 | 3.32 | 0 | 0.87 | 0 | 5 | 0 |
 | Example | 10003-A | 2023-06-30 | 8.3 | 5 | 22.32 | 5 | 0 | 0 |
 | Data_Type | str | date str | float | float | float | float | float | float |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | \>= 0 | \>= 0 | \>= 0 | \>= 0 | \>= 0 | \>= 0 |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | \>= 0 | \>= 0 | \>= 0 | \>= 0 | \>= 0 | \>= 0 |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -125,7 +125,7 @@ Numerical precision in R:
 | Example | 10002 | 2023-05-31 | Milking Cows Mature | 450 |
 | Example | 10002 | 2023-05-31 | Dairy Heifers R2 | 140 |
 | Data_Type | str | date str | str | int |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | Element of StockClass list | \>= 1 |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | Element of StockClass list | \>= 1 |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -142,7 +142,7 @@ Numerical precision in R:
 | Example | 10001 | 2022-06-30 | 8 | Ewes Mature | 0 | 3 |
 | Example | 10002 | 2023-05-31 | 8 | Dairy Heifers R1 | 150 | 0 |
 | Data_Type | str | date str | int | str | int | int |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | Element of \[1:12\] | Element of StockClass_list | \>= 0 | \>= 0 |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | Element of \[1:12\] | Element of StockClass_list | \>= 0 | \>= 0 |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -162,7 +162,7 @@ Numerical precision in R:
 | Example | 10001 | 2022-06-30 | 2022-04-30 | Rams Mature | Sale | 15 |
 | Example | 10002 | 2023-05-31 | 2023-04-25 | Milking Cows Mature | Sale | 145 |
 | Data_Type | str | date str | date str | str | str | int |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | ISO8601 YYYY-MM-DD format | Element of StockClass_list | Element of Transaction_Type_list | \>= 1 |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | ISO8601 YYYY-MM-DD format | Element of StockClass_list | Element of Transaction_Type_list | \>= 1 |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -185,7 +185,7 @@ Numerical precision in R:
 | Example | 10002 | 2023-05-31 | 4 | 127342.8347 | 5029.116671 | 6418.334788 |
 | Example | 10002 | 2023-05-31 | 5 | 65141.06327 | 2572.598671 | 3283.240503 |
 | Data_Type | str | date str | int | float | float | float |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | Element of \[1:12\] | \>= 0 | \>= 0 | \>= 0 |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | Element of \[1:12\] | \>= 0 | \>= 0 | \>= 0 |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -207,7 +207,7 @@ Numerical precision in R:
 | Example | 10002 | 2023-05-31 | Dairy | Jersey | 0 |
 | Example | 10002 | 2023-05-31 | Dairy | Other | 0.2 |
 | Data_Type | str | date str | str | str | float |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | Element of Sector_list | Element of Breed_list | \>= 0 and \<= 1 |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | Element of Sector_list | Element of Breed_list | \>= 0 and \<= 1 |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -233,7 +233,7 @@ Numerical precision in R:
 | Example | 10002 | 2023-05-31 | 4 | 3 | 1 |
 | Example | 10002 | 2023-05-31 | 5 | 2.8 | 1 |
 | Data_Type | str | date str | int | float | float |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | Element of \[1:12\] | \>= 0 and \<= 24 | \>= 0 and \<= 24 |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | Element of \[1:12\] | \>= 0 and \<= 24 | \>= 0 and \<= 24 |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -260,7 +260,7 @@ Numerical precision in R:
 | Example | 10002 | 2023-05-31 | 2023-04-03 |
 | Example | 10002 | 2023-05-31 | 2023-05-10 |
 | Data_Type | str | date str | date str |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | ISO8601 YYYY-MM-DD format |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | ISO8601 YYYY-MM-DD format |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -279,7 +279,7 @@ Numerical precision in R:
 | Example | 10002 | 2023-05-31 | Palm Kernel Extract, Concentrate | 9.52 | 0 | 1 | 0 | 0 |
 | Example | 10002 | 2023-05-31 | Swede, Forage | 15.3 | 0 | 1 | 0 | 0 |
 | Data_Type | str | date str | str | float | float | float | float | float |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | Element of Supplementary_Feed_list | \>= 0 | \>= 0 and \<= 1 | \>= 0 and \<= 1 | \>= 0 and \<= 1 | \>= 0 and \<= 1 |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | Element of Supplementary_Feed_list | \>= 0 | \>= 0 and \<= 1 | \>= 0 and \<= 1 | \>= 0 and \<= 1 | \>= 0 and \<= 1 |
 
 |  | Complex_Rules |
 |---:|:---|
@@ -299,7 +299,7 @@ Numerical precision in R:
 | Example | 10001 | 2022-06-30 | Rams Mature | -0.06 |
 | Example | 10001 | 2022-06-30 | Lambs | -0.03 |
 | Data_Type | str | date str | str | float |
-| Column_Rules | Any str up to 32 chars | ISO8601 YYYY-MM-DD format | Element of StockClass list | \>= -0.4 and \<= 1 |
+| Column_Rules | Any str from 1 up to 32 chars | ISO8601 YYYY-MM-DD format | Element of StockClass list | \>= -0.4 and \<= 1 |
 
 |  | Complex_Rules |
 |---:|:---|
