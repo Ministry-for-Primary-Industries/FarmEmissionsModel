@@ -245,9 +245,9 @@ eq_fem3_ME_LWG <- function(
   
   LWG_kg_day = LWG_kg / MonthDays
   
-  EBC = 0.92 * LWG_kg_day
+  EBC_g_day = 0.92 * 1000 * LWG_kg_day
   
-  R = EBC / (4 * (SRW_kg ^ 0.75)) - 1
+  R = EBC_g_day / (4 * (SRW_kg ^ 0.75)) - 1
   
   P_LW = pmin(LW_kg / SRW_kg, 1) # according to CSIRO (2007), LW_kg should not exceed SRW_kg in this eqn => set ceiling of 1
   
