@@ -148,7 +148,6 @@ if("val_FarmYear_input_complex_rules" %in% param_validations) {
   val_FarmYear_PeriodEnd_1year()
   val_FarmYear_Primary_Farm_Class_in_region()
   val_FarmYear_Solid_Separator_Use_eff_structure_used()
-  val_FarmYear_Solid_Separator_Use_no_EcoPond()
 }
 
 if("val_Effluent_input_complex_rules" %in% param_validations) {

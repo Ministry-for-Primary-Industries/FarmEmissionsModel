@@ -438,21 +438,6 @@ val_FarmYear_Solid_Separator_Use_eff_structure_used <- function() {
   }
 }
 
-val_FarmYear_Solid_Separator_Use_no_EcoPond <- function() {
-  farms_invalid_solid_separator_use_ecopond <- setdiff(FarmYear_df %>% 
-                                                         filter(Solid_Separator_Use) %>% 
-                                                         pull(Entity__PeriodEnd),
-                                                       Effluent_EcoPond_Treatments_df %>%
-                                                         pull(Entity__PeriodEnd) %>% 
-                                                         unique())
-  
-  
-  if(length(farms_invalid_solid_separator_use_ecopond) > 0) {
-    stop(paste0("The following farms that use solid separators also use EcoPond:", 
-                paste(farms_invalid_solid_separator_use_ecopond, collapse = ", ")))
-  }
-}
-
 ## StockRec input-level validations----
 
 ###  StockRec_OpeningBalance_df----
@@ -657,11 +642,10 @@ val_EcoPond_Treatments_in_farmyear <- function() {
                                      pull(Entity__PeriodEnd) %>% 
                                      unique(),
                                    FarmYear_df %>% 
-                                     filter(!Solid_Separator_Use) %>% 
                                      pull(Entity__PeriodEnd))
   
   if(length(farms_not_in_farmyear) > 0) {
-    stop(paste0("The following farms with EcoPond treatments are not found in FarmYear or used Solid Separators in the same period:", 
+    stop(paste0("The following farms with EcoPond treatments are not found in FarmYear:", 
                 paste(farms_not_in_farmyear, collapse = ", ")))
   }
 }
