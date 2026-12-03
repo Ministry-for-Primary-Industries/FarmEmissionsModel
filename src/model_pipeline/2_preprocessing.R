@@ -67,7 +67,7 @@ FarmYear_df <- FarmYear_df %>%
       Primary_Farm_Class %in% c("Dairy", "Cropping", "Orchard", "Vineyard") ~ 0,
       TRUE ~ N_Urine_Steep_pct
     ),
-    Solid_Separation_pct = ifelse(Solid_Separator_Use, 0.555, 0) # this is an interim default solid separation efficiency using the midpoint of the apparent efficiencies of screw press, screen and weeping wall (NZ values from BSI). 
+    Solid_Separation_pct = ifelse(Solid_Separator_Use, 0.555, 0) # interim solid separation efficiency (mean of apparent efficiencies of screw press, screen and weeping wall) endorsed by MPI Agriculture GHG Science Advisory Panel (2026). 
   ) %>% 
   # add lookup regional effluent MCF
   inner_join(lookup_regional_effluent_mcf_df,
