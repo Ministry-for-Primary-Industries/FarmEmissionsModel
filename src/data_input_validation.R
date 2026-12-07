@@ -397,7 +397,7 @@ val_FarmYear_PeriodEnd_monthend <- function() {
 
 val_FarmYear_PeriodEnd_1year <- function() {
   periodend_not_1year <- FarmYear_df %>% 
-    filter(Period_End != Period_Start + years(1) - days(1)) %>% 
+    filter(Period_Start != Period_End + days(1) - years(1)) %>% 
     pull(Entity__PeriodEnd)
   
   if(length(periodend_not_1year) > 0) {
@@ -499,7 +499,7 @@ val_StockRec_BD_stockclass_newborn <- function() {
 
 val_StockRec_Movements_date_valid <- function() {
   invalid_transaction_date <- StockRec_Movements_df %>% 
-    filter(Transaction_Date > Period_End | Transaction_Date < Period_End - years(1) + days(1)) %>% 
+    filter(Transaction_Date > Period_End | Transaction_Date < Period_End + days(1) - years(1)) %>% 
     select(Entity__PeriodEnd, Transaction_Date) %>% 
     distinct() %>% 
     group_by(Entity__PeriodEnd) %>% 
@@ -653,7 +653,7 @@ val_EcoPond_Treatments_in_farmyear <- function() {
 val_EcoPond_Treatments_2years_to_periodend <- function() {
   
   treatmentdate_not_2years <- Effluent_EcoPond_Treatments_df %>% 
-    filter(Treatment_Date < Period_End - years(2) + days(1) | Treatment_Date > Period_End) %>% 
+    filter(Treatment_Date < Period_End + days(1) - years(2) | Treatment_Date > Period_End) %>% 
     group_by(Entity__PeriodEnd) %>% 
     summarise(Treatment_Date = paste(Treatment_Date, collapse = ", "),
               .groups = "drop") %>% 
