@@ -252,7 +252,7 @@ newborn_stockclasses_by_entity_df <- StockLedger_df %>%
   select(Entity__PeriodEnd, Period_End, StockClass) %>%
   distinct() %>%
   mutate(
-    AnnualPeriod_Start = Period_End - years(1) + days(1) # must force annual period
+    AnnualPeriod_Start = Period_End + days(1) - years(1) # must force annual period
   ) %>%
   inner_join(helper_StockClass_by_Sector_df, by = "StockClass") %>%
   inner_join(
