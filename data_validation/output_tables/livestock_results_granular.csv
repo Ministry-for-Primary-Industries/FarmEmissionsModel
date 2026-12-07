@@ -34,7 +34,6 @@ Milk_Protein_pct,float
 MilkPowder_Protein_pct,float
 ME_Diet_AIM,float
 DMD_pct_Diet_AIM,float
-N_pct_Diet_AIM,float
 N_Urine_Flattish_pct,float
 N_Urine_Steep_pct,float
 Milk_Yield_Herd_L,float

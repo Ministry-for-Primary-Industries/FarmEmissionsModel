@@ -36,8 +36,7 @@ lookup_assumedParameters_df <- read_csv(file.path(
     Milk_Protein_pct = col_double(),
     MilkPowder_Protein_pct = col_double(),
     ME_Diet_AIM = col_double(),
-    DMD_pct_Diet_AIM = col_double(),
-    N_pct_Diet_AIM = col_double()
+    DMD_pct_Diet_AIM = col_double()
   )
 )
 
