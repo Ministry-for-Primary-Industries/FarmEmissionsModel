@@ -124,6 +124,13 @@ At the head of this script are configurable run parameters for setting:
       "all"
       )
     ```
+- input data overrides via `param_override_dairy_production` and `param_override_effluent_structure_use`
+    - we strongly recommend these remain `FALSE` for most users: this forces actual data inputs to be used, increasing the accuracy of emissions estimations. They exist primarily to help non-farmers conducting scenario testing & planning to get rough estimates
+    - when `TRUE`, the farm's `Dairy_Production` / `Effluent_Structure_Use` data is replaced with default data (`src/lookups/lookup_override_*.csv`), fitted to each farm's monthly Milking Cows Mature stock count
+    - the input CSVs are still required and must pass column validations, but may contain no rows
+    - when both are `TRUE`, `Dairy_Production` is derived first and `Effluent_Structure_Use` is fitted to it
+    - Dairy Production defaults come from DairyNZ Dairy Statistics (adjusted for zeroes in June/July to better align with a spring-calving pattern)
+    - Effluent Structure Use defaults come from Luo et al. (2025) for "other structures" time and New Zealand Dairy Grass-Fed Administrative Standard (Schedule 1) for "milking shed" time.
 
 ## FEM Equations
 

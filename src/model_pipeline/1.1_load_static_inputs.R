@@ -153,6 +153,35 @@ lookup_breed_lw_factor_df <- read_csv(
   )
 )
 
+lookup_override_dairy_production_df <- read_csv(
+  file.path(
+    "src",
+    "lookups",
+    "lookup_override_dairy_production.csv"
+  ),
+  col_select = c("Month", "Milk_Yield_L", "Milk_Fat_kg", "Milk_Protein_kg"),
+  col_types = list(
+    Month = col_integer(),
+    Milk_Yield_L = col_double(),
+    Milk_Fat_kg = col_double(),
+    Milk_Protein_kg = col_double()
+  )
+)
+
+lookup_override_effluent_structure_use_df <- read_csv(
+  file.path(
+    "src",
+    "lookups",
+    "lookup_override_effluent_structure_use.csv"
+  ),
+  col_select = c("Month", "Dairy_Shed_hrs_day", "Other_Structures_hrs_day"),
+  col_types = list(
+    Month = col_integer(),
+    Dairy_Shed_hrs_day = col_double(),
+    Other_Structures_hrs_day = col_double()
+  )
+)
+
 # Load allowed values lists
 
 Primary_Farm_Class_by_Territory <- read_csv(
@@ -220,3 +249,7 @@ Supplementary_Feed <- read_csv(
 # load configured validations
 
 source(file.path("src", "data_input_validation.R"))
+
+# load configured input data overrides
+
+source(file.path("src", "input_overrides.R"))

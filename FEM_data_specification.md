@@ -198,6 +198,11 @@ Numerical precision in R:
 | 7 | Milk_Yield_Herd_L must be \> 0 if Effluent_Structure_Use.Dairy_Shed_hrs_day \> 0 for the Month, Entity_ID, and Period_End |
 | 8 | Milk_Yield_Herd_L must be 0 if Effluent_Structure_Use.Dairy_Shed_hrs_day is 0 for the Month, Entity_ID, and Period_End |
 
+Note Dairy_Production input data can be overridden via
+`param_override_dairy_production` (the input file is still required and
+may contain no rows). Overrides fit to other model inputs where
+necessary to obey data specifications.
+
 ### Breed_Allocation
 
 |  | Entity_ID | Period_End | Sector | Breed | Breed_Allocation |
@@ -244,6 +249,11 @@ Numerical precision in R:
 | 5 | Sum of Dairy_Shed_hrs_day and Other_Structures_hrs_day must be 0 or no row must exist for Months that no Milking Cows Mature are present for an Entity_ID and Period_End |
 | 6 | Dairy_Shed_hrs_day must be \> 0 if Dairy_Production.Milk_Yield_Herd_L is \> 0 for the Month, Entity_ID and Period_End |
 | 7 | Dairy_Shed_hrs_day must be 0 if Dairy_Production.Milk_Yield_Herd_L is 0 for the Month, Entity_ID and Period_End |
+
+Note Effluent_Structure_Use input data can be overridden via
+`param_override_effluent_structure_use` (the input file is still
+required and may contain no rows). Overrides fit to other model inputs
+where necessary to obey data specifications.
 
 ### Effluent_EcoPond_Treatments
 

@@ -39,7 +39,9 @@ SuppFeed_DryMatter_df <- parse_Entity__PeriodEnd(SuppFeed_DryMatter_df, retain_P
 BreedingValues_df <- parse_Entity__PeriodEnd(BreedingValues_df, retain_Period_End = FALSE)
 Breed_Allocation_df <- parse_Entity__PeriodEnd(Breed_Allocation_df, retain_Period_End = FALSE)
 
-# run input-level complex validations (FarmYear and Structure_Use are done below to utilise downstream calc)
+# run input-level complex validations
+# (FarmYear is done below to utilise downstream calc, Dairy_Production and Effluent_Structure_Use are done
+# after StockRec_monthly_df is derived, as input data overrides for these tables require it)
 
 if("val_StockRec_input_complex_rules" %in% param_validations) {
   # opening balance
@@ -58,15 +60,6 @@ if("val_StockRec_input_complex_rules" %in% param_validations) {
 if("val_Fertiliser_input_complex_rules" %in% param_validations) {
   val_input_df_farm_in_farmyear(Fertiliser_df, "fertiliser use")
   val_input_df_farm_unique(Fertiliser_df, "Fertiliser")
-}
-
-if("val_Dairy_Production_input_complex_rules" %in% param_validations) {
-  val_input_df_column_unique(Dairy_Production_df, Month, "dairy production", "months")
-  val_input_df_farm_in_farmyear(Dairy_Production_df, "dairy production")
-  val_Dairy_Production_values_0()
-  val_Dairy_Production_values_valid()
-  val_Dairy_Production_yield_0()
-  val_Dairy_Production_yield_non0()
 }
 
 if("val_Effluent_input_complex_rules" %in% param_validations) {
@@ -128,35 +121,14 @@ FarmYear_df <- FarmYear_df %>%
   inner_join(lookup_regional_effluent_mcf_df,
              by = "Region")
 
-# prep Dairy_Production_df
-
-Dairy_Production_df <- Dairy_Production_df %>%
-  mutate(StockClass = "Milking Cows Mature")
-
-# prep of Effluent_Structure_Use_df
-
-Effluent_Structure_Use_df <- Effluent_Structure_Use_df %>%
-  mutate(Structures_hrs_day = Dairy_Shed_hrs_day + Other_Structures_hrs_day,
-         DungUrine_to_Effluent_pct = Structures_hrs_day / 24,
-         StockClass = "Milking Cows Mature")
-
-# run FarmYear and Structure_Use input-level complex validations
+# run FarmYear input-level complex validations
+# (val_FarmYear_Solid_Separator_Use_eff_structure_used is run after Effluent_Structure_Use_df is prepped below)
 
 if("val_FarmYear_input_complex_rules" %in% param_validations) {
   val_input_df_farm_unique(FarmYear_df, "FarmYear")
   val_FarmYear_PeriodEnd_monthend()
   val_FarmYear_PeriodEnd_1year()
   val_FarmYear_Primary_Farm_Class_in_region()
-  val_FarmYear_Solid_Separator_Use_eff_structure_used()
-}
-
-if("val_Effluent_input_complex_rules" %in% param_validations) {
-  # structure use
-  val_input_df_farm_in_farmyear(Effluent_Structure_Use_df, "effluent structure use")
-  val_input_df_column_unique(Effluent_Structure_Use_df, Month, "effluent structure use", "months")
-  val_Effluent_Structure_hrsday_max24()
-  val_Effluent_Structure_dairyshed_hrsday_0()
-  val_Effluent_Structure_dairyshed_hrsday_non0()
 }
 
 # prep of Effluent_EcoPond_Treatments_df
@@ -408,8 +380,56 @@ StockRec_monthly_df <- StockRec_daily_df %>%
       MonthDays = days_in_month(YearMonth)
     ) %>% filter(
       # we needed zero counts (if present) to calculate StockCount_mean above, now they can be removed
-      StockCount_mean > 0 
+      StockCount_mean > 0
     )
+
+# Input data overrides (as configured in run_FEM.R)
+# - Dairy_Production is overridden first (scaled by monthly Milking Cows Mature StockCount_mean)
+# - Effluent_Structure_Use is overridden second, fitted to Dairy_Production
+
+if (param_override_dairy_production) {
+  Dairy_Production_df <- override_Dairy_Production()
+}
+
+if (param_override_effluent_structure_use) {
+  Effluent_Structure_Use_df <- override_Effluent_Structure_Use()
+}
+
+# prep Dairy_Production_df
+
+Dairy_Production_df <- Dairy_Production_df %>%
+  mutate(StockClass = "Milking Cows Mature")
+
+# prep of Effluent_Structure_Use_df
+
+Effluent_Structure_Use_df <- Effluent_Structure_Use_df %>%
+  mutate(Structures_hrs_day = Dairy_Shed_hrs_day + Other_Structures_hrs_day,
+         DungUrine_to_Effluent_pct = Structures_hrs_day / 24,
+         StockClass = "Milking Cows Mature")
+
+# run Dairy_Production, Effluent_Structure_Use and remaining FarmYear input-level complex validations
+
+if("val_Dairy_Production_input_complex_rules" %in% param_validations) {
+  val_input_df_column_unique(Dairy_Production_df, Month, "dairy production", "months")
+  val_input_df_farm_in_farmyear(Dairy_Production_df, "dairy production")
+  val_Dairy_Production_values_0()
+  val_Dairy_Production_values_valid()
+  val_Dairy_Production_yield_0()
+  val_Dairy_Production_yield_non0()
+}
+
+if("val_Effluent_input_complex_rules" %in% param_validations) {
+  # structure use
+  val_input_df_farm_in_farmyear(Effluent_Structure_Use_df, "effluent structure use")
+  val_input_df_column_unique(Effluent_Structure_Use_df, Month, "effluent structure use", "months")
+  val_Effluent_Structure_hrsday_max24()
+  val_Effluent_Structure_dairyshed_hrsday_0()
+  val_Effluent_Structure_dairyshed_hrsday_non0()
+}
+
+if("val_FarmYear_input_complex_rules" %in% param_validations) {
+  val_FarmYear_Solid_Separator_Use_eff_structure_used()
+}
 
 # Verify Milking Cows are present in all months dairy milk is produced
 if("val_Dairy_Production_cows_present" %in% param_validations) {val_Dairy_Production_cows_present()}

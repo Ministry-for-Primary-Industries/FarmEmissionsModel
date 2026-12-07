@@ -187,6 +187,8 @@ print_data_spec("Dairy_Production", Dairy_Production)
 print_complex_rules("Dairy_Production")
 ```
 
+Note Dairy_Production input data can be overridden via `param_override_dairy_production` (the input file is still required and may contain no rows). Overrides fit to other model inputs where necessary to obey data specifications.
+
 ### Breed_Allocation
 
 ```{r, echo=FALSE, message=FALSE}
@@ -206,6 +208,8 @@ print_data_spec("Effluent_Structure_Use", Effluent_Structure_Use)
 ```{r, echo=FALSE, message=FALSE}
 print_complex_rules("Effluent_Structure_Use")
 ```
+
+Note Effluent_Structure_Use input data can be overridden via `param_override_effluent_structure_use` (the input file is still required and may contain no rows). Overrides fit to other model inputs where necessary to obey data specifications.
 
 ### Effluent_EcoPond_Treatments
 
