@@ -41,7 +41,7 @@ Add conformant CSV data into an appropriate folder (default location: `FarmEmiss
 
 We recommend starting with the example data available in `FarmEmissionsModel/data_input_example/`. This is supplied in CSV format.
 
-*Note there is currently limited validation performed on input data in FEM. It is the user's responsibility to apply the validation rules contained in the FEM data specification, prior to passing data through FEM.*
+All column rules and complex rules in the data specification have been implemented as input-level validations in FEM (model-level validations have also been implemented). It is recommended that the user ensure accuracy and consistency of all input data prior to passing through FEM.
 
 ### 4. Run Pipeline
 
@@ -93,6 +93,24 @@ At the head of this script are configurable run parameters for setting:
 - validations to run via `param_validations`
     ```R
     param_validations = c(
+      # these are simple column rules (i.e., rules that can be determined by looking at the relevant column only)
+      "val_FarmYear_column_rules",
+      "val_StockRec_column_rules",
+      "val_Fertiliser_column_rules",
+      "val_Dairy_Production_column_rules",
+      "val_Effluent_column_rules",
+      "val_SuppFeed_DryMatter_column_rules",
+      "val_BreedingValues_column_rules",
+      "val_Breed_Allocation_column_rules",
+      # these are input-level complex rules (i.e., rules that can only be determined by looking at multiple columns at once)
+      "val_FarmYear_input_complex_rules",
+      "val_StockRec_input_complex_rules",
+      "val_Fertiliser_input_complex_rules",
+      "val_Dairy_Production_input_complex_rules",
+      "val_Effluent_input_complex_rules",
+      "val_SuppFeed_input_complex_rules",
+      "val_BreedingValues_input_complex_rules",
+      "val_Breed_Allocation_input_complex_rules",
       # these are model-level validations (i.e., require intermediate model outputs)
       "val_StockLedger_StockCount_not_negative",  # Verify daily StockCount is never negative
       "val_Dairy_Production_cows_present",  # Verify Milking Cows are present in all months dairy milk is produced
@@ -106,6 +124,11 @@ At the head of this script are configurable run parameters for setting:
       "all"
       )
     ```
+- input data override via `param_override_effluent_structure_use`
+    - we strongly recommend this remains `FALSE` for most users: this forces actual data inputs to be used, increasing the accuracy of emissions estimations. It exists primarily to help non-farmers conducting scenario testing & planning to get rough estimates
+    - when `TRUE`, the farm's `Effluent_Structure_Use` data is replaced with default data (`src/lookups/lookup_override_effluent_structure_use.csv`), fitted to each farm's monthly Milking Cows Mature stock count and dairy production
+    - the input CSV is still required and must pass column validations, but may contain no rows
+    - Effluent Structure Use defaults come from Luo et al. (2025) for "other structures" time and New Zealand Dairy Grass-Fed Administrative Standard (Schedule 1) for "milking shed" time.
 
 ## FEM Equations
 

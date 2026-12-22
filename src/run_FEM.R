@@ -22,6 +22,9 @@ param_saveout_mitign_delta_tables = c(
 )
 param_saveout_tables = c(param_saveout_emission_tables, param_saveout_mitign_delta_tables)
 
+# set input data override, refer to README
+param_override_effluent_structure_use = FALSE
+
 # load R env --------------------------------------------------------------
 
 suppressPackageStartupMessages(library(dplyr))

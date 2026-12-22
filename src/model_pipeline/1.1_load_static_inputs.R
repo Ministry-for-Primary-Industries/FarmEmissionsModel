@@ -1,7 +1,3 @@
-# load configured validations
-
-source(file.path("src", "data_input_validation.R"))
-
 # load equations
 
 source(file.path("src", "FEM_equations.R"))
@@ -155,3 +151,89 @@ lookup_breed_lw_factor_df <- read_csv(
     Breed_LW_factor = col_double()
   )
 )
+
+lookup_override_effluent_structure_use_df <- read_csv(
+  file.path(
+    "src",
+    "lookups",
+    "lookup_override_effluent_structure_use.csv"
+  ),
+  col_select = c("Month", "Dairy_Shed_hrs_day", "Other_Structures_hrs_day"),
+  col_types = list(
+    Month = col_integer(),
+    Dairy_Shed_hrs_day = col_double(),
+    Other_Structures_hrs_day = col_double()
+  )
+)
+
+# Load allowed values lists
+
+Primary_Farm_Class_by_Territory <- read_csv(
+  file.path(
+    "data_validation",
+    "allowed_values",
+    "Allowed_Primary_Farm_Class_by_Territory.csv"
+  ),
+  col_select = c("Territory", "Primary_Farm_Class"),
+  col_types = list(
+    Territory = col_character(),
+    Primary_Farm_Class = col_character()
+  )
+)
+
+StockClass_by_Sector <- read_csv(
+  file.path(
+    "data_validation",
+    "allowed_values",
+    "Allowed_StockClass_by_Sector.csv"
+  ),
+  col_select = c("Sector", "StockClass"),
+  col_types = list(
+    Sector = col_character(),
+    StockClass = col_character()
+  )
+)
+
+Transaction_Type <- read_csv(
+  file.path(
+    "data_validation",
+    "allowed_values",
+    "Allowed_Transaction_Type.csv"
+  ),
+  col_select = "Transaction_Type",
+  col_types = list(
+    Transaction_Type = col_character()
+  )
+)
+
+Breeds <- read_csv(
+  file.path(
+    "data_validation",
+    "allowed_values",
+    "Allowed_Breed.csv"
+  ),
+  col_select = "Breed",
+  col_types = list(
+    Breed = col_character()
+  )
+)
+
+Supplementary_Feed <- read_csv(
+  file.path(
+    "data_validation",
+    "allowed_values",
+    "Allowed_Supplement.csv"
+  ),
+  col_select = "Supplement",
+  col_types = list(
+    Supplement = col_character()
+  )
+)
+
+# load configured validations
+
+source(file.path("src", "data_input_validation.R"))
+
+# load configured input data overrides
+
+source(file.path("src", "input_overrides.R"))
