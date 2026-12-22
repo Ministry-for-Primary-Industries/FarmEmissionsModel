@@ -40,8 +40,8 @@ BreedingValues_df <- parse_Entity__PeriodEnd(BreedingValues_df, retain_Period_En
 Breed_Allocation_df <- parse_Entity__PeriodEnd(Breed_Allocation_df, retain_Period_End = FALSE)
 
 # run input-level complex validations
-# (FarmYear is done below to utilise downstream calc, Dairy_Production and Effluent_Structure_Use are done
-# after StockRec_monthly_df is derived, as input data overrides for these tables require it)
+# - FarmYear is done below to utilise downstream calculations.
+# - Dairy_Production and Effluent_Structure_Use are done after StockRec_monthly_df is derived, to work with Effluent_Structure_Use override
 
 if("val_StockRec_input_complex_rules" %in% param_validations) {
   # opening balance
@@ -383,13 +383,7 @@ StockRec_monthly_df <- StockRec_daily_df %>%
       StockCount_mean > 0
     )
 
-# Input data overrides (as configured in run_FEM.R)
-# - Dairy_Production is overridden first (scaled by monthly Milking Cows Mature StockCount_mean)
-# - Effluent_Structure_Use is overridden second, fitted to Dairy_Production
-
-if (param_override_dairy_production) {
-  Dairy_Production_df <- override_Dairy_Production()
-}
+# Input data override (as configured in run_FEM.R)
 
 if (param_override_effluent_structure_use) {
   Effluent_Structure_Use_df <- override_Effluent_Structure_Use()

@@ -187,8 +187,6 @@ print_data_spec("Dairy_Production", Dairy_Production)
 print_complex_rules("Dairy_Production")
 ```
 
-Note Dairy_Production input data can be overridden via `param_override_dairy_production` (the input file is still required and may contain no rows). Overrides fit to other model inputs where necessary to obey data specifications.
-
 ### Breed_Allocation
 
 ```{r, echo=FALSE, message=FALSE}
