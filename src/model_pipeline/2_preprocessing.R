@@ -67,7 +67,7 @@ FarmYear_df <- FarmYear_df %>%
       Primary_Farm_Class %in% c("Dairy", "Cropping", "Orchard", "Vineyard") ~ 0,
       TRUE ~ N_Urine_Steep_pct
     ),
-    Solid_Separation_pct = ifelse(Solid_Separator_Use, 0.95, 0)  # 95% of total phosphorus (and associated solids) partitions to the solid fraction, following Luo & Longhurst (2008) and assumed by Overseer.
+    Solid_Separation_pct = ifelse(Solid_Separator_Use, 0.555, 0) # interim solid separation efficiency (mean of apparent efficiencies of screw press, screen and weeping wall) endorsed by MPI Agriculture GHG Science Advisory Panel (2026). 
   ) %>% 
   # add lookup regional effluent MCF
   inner_join(lookup_regional_effluent_mcf_df,
