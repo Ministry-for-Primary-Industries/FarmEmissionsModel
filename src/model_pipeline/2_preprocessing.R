@@ -610,7 +610,6 @@ livestock_precalc_df <- StockRec_monthly_df %>%
     # national avg diet
     "ME_Diet_AIM",
     "DMD_pct_Diet_AIM",
-    "N_pct_Diet_AIM",
     # slope
     "N_Urine_Flattish_pct",
     "N_Urine_Steep_pct",
